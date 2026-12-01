@@ -1,0 +1,321 @@
+# BinDay Design Document
+
+This page contains the reviewed design documentation for BinDay.
+
+## User Stories & Acceptance
+
+# User Stories & Acceptance Criteria
+
+## Context
+
+BinDay is a mobile-friendly web application
+designed to help residents keep track of their garbage, recycling,
+and organic waste collection schedules. The primary users are
+residents who have difficulty remembering collection dates or which
+bins to put out. This section outlines the main user stories and
+the acceptance criteria that will be used to determine whether
+each feature works as intended.
+
+## Content
+
+### Epic
+
+Help residents stay informed about upcoming garbage collection
+days through accurate collection schedules and timely reminders.
+
+### User Story 1: Add a Collection Schedule
+
+As a resident, I want to enter my collection schedule so that
+I can keep track of upcoming pickup dates.
+
+**Acceptance Criteria:**
+
+- Given I am on the Add Schedule screen, when I select a
+  collection type, start date, and repeat frequency and save
+  the schedule, then it appears in my collection plan.
+- Given I have not entered all the required information,
+  when I attempt to save the schedule, then the application
+  displays a validation message.
+- Given I have saved a recurring collection schedule,
+  when upcoming dates are generated, then they follow
+  the selected repeat frequency.
+
+### User Story 2: View Upcoming Collection Dates
+
+As a resident, I want to view upcoming collection dates
+so that I can plan ahead.
+
+**Acceptance Criteria:**
+
+- Given I have saved a collection schedule, when I open
+  the Upcoming Pickups screen, then I can view my upcoming
+  collection dates.
+- Given I have multiple collection dates, when I view
+  upcoming pickups, then the dates are displayed in
+  chronological order.
+- Given I have not added any collection schedules, when
+  I open the Upcoming Pickups screen, then I am informed
+  that no schedules have been added.
+
+### User Story 3: Identify Collection Types
+
+As a resident, I want to see which bins are collected on
+a specific day so that I know which bins to put out.
+
+**Acceptance Criteria:**
+
+- Given I have saved collection schedules, when I view
+  an upcoming pickup date, then the corresponding
+  collection type is clearly displayed.
+- Given multiple collection types are scheduled for the
+  same day, when I view that date, then all applicable
+  collection types are displayed.
+- Given I am viewing the collection schedule, when
+  different collection types are displayed, then I can
+  easily distinguish between garbage, recycling,
+  and organic waste.
+
+### User Story 4: Add a Calendar Reminder
+
+As a resident, I want to receive a reminder before
+collection day so that I do not forget to put my bins out.
+
+**Acceptance Criteria:**
+
+- Given I am viewing upcoming pickups, when I select
+  a collection date and choose Add to Calendar, then
+  I can review the event and reminder details.
+- Given I select an evening-before reminder, when I
+  export the calendar event, then the exported file
+  includes a reminder for the previous evening.
+- Given I export a collection event, when I import it
+  into a compatible calendar application, then the
+  correct collection date and collection type are displayed.
+
+### Non-Functional Acceptance Criteria
+
+- The application must be usable on both mobile and
+  desktop devices.
+- Collection schedules should load within 3 seconds
+  under normal network conditions.
+- Text, icons, and controls must be clear and easy to use.
+- The application should support screen readers.
+- Recurring collection dates must be calculated accurately.
+- Users must not be required to provide their home address
+  to create a collection schedule.
+
+## Decisions
+
+- The MVP will focus on manually entered collection
+  schedules rather than automatic address-based lookup.
+- Calendar event export will be used to support collection
+  reminders.
+- Garbage, recycling, and organic waste will be the
+  primary collection types supported.
+- Automatic municipal schedule retrieval and SMS
+  notifications will be considered for future versions.
+
+## Next Steps
+
+- [ ] Review and finalize user stories
+- [ ] Create wireframes based on the user stories
+- [ ] Convert user stories into development tasks
+- [ ] Create test cases based on the acceptance criteria
+
+---
+
+## Architecture & Components
+
+# Architecture & Components
+
+## Context
+
+BinDay is a mobile-friendly web application designed to help residents manage their garbage, recycling, and organic waste collection schedules. The architecture prioritizes simplicity, accessibility, and maintainability while minimizing external dependencies for the MVP.
+
+The application allows users to manually configure collection schedules, view upcoming pickups, and export collection reminders to their existing calendar application.
+
+## Content
+
+### Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| React | Component-based user interface |
+| TypeScript | Type safety and application logic |
+| Vite | Development and build tooling |
+| Tailwind CSS | Responsive styling |
+| localStorage | Persistent collection schedule storage |
+| Vercel | Application hosting |
+| GitHub | Version control and team collaboration |
+
+### System Architecture
+
+BinDay will use a proposed client-side architecture for the MVP. Collection schedules will be processed and stored locally in the user's browser without requiring a dedicated backend or database.
+
+Users will manually configure their collection schedules, with the option to associate them with a location if needed. Collection dates can be adjusted manually when holidays or other disruptions affect regular schedules.
+
+Calendar reminders will be handled by the user's existing calendar application rather than a dedicated notification service.
+
+```mermaid
+flowchart TD
+    A[User] --> B[React User Interface]
+    B --> C[Schedule Management]
+    C <--> D[Local Storage]
+    C --> E[Pickup Date Calculation]
+    E --> F[Upcoming Pickups]
+    F --> G[Calendar Export]
+    G --> H[User Calendar]
+    B --> I[Schedule Adjustment]
+    I --> C
+```
+
+### Application Components
+
+| Component | Responsibility |
+| --- | --- |
+| Home | Display the next scheduled collection |
+| Add Schedule | Accept collection type, starting date, frequency, and optional location |
+| Upcoming Pickups | Display future collection dates chronologically |
+| Schedule Manager | Validate, create, update, and remove collection schedules |
+| Date Calculator | Calculate recurring weekly and biweekly collection dates |
+| Schedule Adjustment | Allow users to manually adjust collection dates affected by holidays or other changes |
+| Calendar Export | Generate calendar events with collection reminders |
+| Navigation | Provide consistent navigation between screens |
+
+### Data Flow
+
+1. The user enters their collection schedule and optional location information.
+2. The application validates and stores the schedule locally.
+3. The date calculator determines upcoming collection dates.
+4. The user can manually adjust collection dates when necessary.
+5. The interface displays the next and upcoming pickups.
+6. The user exports a selected pickup to their calendar.
+7. The user's calendar application handles reminder delivery.
+
+### Data Storage and Privacy
+
+The MVP will use browser localStorage to retain collection schedules between sessions. This approach reduces implementation complexity and avoids the need for centralized storage of personal information.
+
+Personal information such as names, email addresses, and phone numbers will not be required for the core functionality. Users should be able to modify or remove their stored collection schedules.
+
+A limitation of local storage is that collection schedules may be lost if browser data is cleared and will not automatically synchronize across devices.
+
+### Future Considerations
+
+The following features may be considered in future iterations beyond the initial MVP:
+
+- Municipal address lookup and automatic schedule retrieval.
+- Automatic holiday schedule adjustments.
+- User accounts and authentication.
+- Push notifications, SMS, and email reminders.
+- Notification delivery tracking.
+- Cloud storage and synchronization across devices.
+- Usage analytics and interaction logging.
+- Progressive Web App support for a more native-like experience.
+
+## Decisions
+
+The following design decisions are proposed for the MVP:
+
+- Use a mobile-friendly, component-based web architecture to support different screen sizes.
+- Avoid municipal API dependencies to reduce external dependencies and development complexity.
+- Use manual schedule entry and calendar integration to deliver the core functionality.
+- Use browser localStorage instead of a dedicated backend database for the initial implementation.
+- Delegate reminder delivery to the user's existing calendar application.
+- Defer authentication, dedicated notification services, and analytics infrastructure until required by the project scope.
+
+**Owner:** Code Lions development team
+
+**Date:** November 30, 2026
+
+## Next Steps
+
+- [ ] Confirm the technology stack and architecture with the team.
+- [ ] Define reusable interface components based on the existing prototypes.
+- [ ] Finalize the collection schedule data structure.
+- [ ] Implement and test recurring collection date calculations.
+- [ ] Implement persistent schedule storage and manual schedule adjustments.
+- [ ] Validate calendar export and reminder functionality.
+- [ ] Test responsiveness and accessibility across mobile and desktop devices.
+
+**Owners and due dates:** To be confirmed during the next team planning session.
+
+---
+
+## Data & Content
+
+# Data Content Document for BinDay
+
+## Context
+This document outlines the data content requirements for BinDay, which aims to assist residents in tracking their garbage, recycling, and organic waste collection schedules effectively.
+
+## Content
+
+### Data Specifications
+
+#### User Information
+- **User ID**: Unique identifier for each user (e.g., UUID)
+- **Name**: Full name of the user
+- **Email**: User’s email address for notifications
+- **Phone Number**: Optional contact number
+- **Address**: User's residential address (to determine collection schedule)
+- **User Preferences**:
+  - Preferred notification method (SMS, Email, Push notifications)
+  - Frequency of reminders (1 day before, 2 days before, etc.)
+
+#### Collection Schedule Data
+- **Location ID**: Unique identifier for each location associated with a collection schedule
+- **Collection Type**: Type of waste (Garbage, Recycling, Organic)
+- **Pickup Days**: Array of days of the week when collection occurs (e.g., ["Monday", "Thursday"])
+- **Collection Time**: The time frame in which collection occurs (e.g., "6:00 AM - 8:00 AM")
+- **Holidays**: Array of public holidays that may affect collection schedules (e.g., ["2023-12-25", "2023-01-01"])
+
+#### Notification Data
+- **Notification ID**: Unique identifier for each notification sent
+- **User ID**: Reference to the user to whom the notification is sent
+- **Notification Type**: Type of notification (Reminder, Alert)
+- **Date/Time Sent**: Timestamp for when the notification was sent
+- **Message Content**: The content of the notification message
+- **Status**: Status of the notification (Sent, Delivered, Failed)
+
+#### Interaction Log
+- **Log ID**: Unique identifier for each interaction record
+- **User ID**: Reference to the user interacting with the application
+- **Interaction Type**: Type of interaction (Scheduled pickup view, Reminder setup, etc.)
+- **Timestamp**: Date and time of the interaction
+- **Device Used**: Device used for interaction (Mobile, Desktop)
+
+### Data Relationships
+- Each user can have multiple collection schedules based on their address and the collection types they wish to track.
+- Each notification is linked to a specific user, ensuring personalized communication.
+- Interaction logs are tied to user accounts to improve user experience and validate data efficacy.
+
+### Data Flow
+1. User registers and provides personal information and address.
+2. User inputs their preferred collection schedule through the web application.
+3. Application retrieves collection data based on the user's address.
+4. User sets their notification preferences for reminders.
+5. The application generates and sends notifications according to the user’s schedule.
+6. All interactions and notifications are logged for future analysis and improvements.
+
+### Data Security and Privacy
+- Personal user data will be securely stored and handled in compliance with applicable data protection regulations (e.g., GDPR).
+- Users will be given options to control their data, including account deletion and data export.
+
+## Decisions (if any)
+- No decisions recorded yet.
+
+## Next Steps
+- [ ] Review and confirm the data fields and relationships (owner: TBD, due date: TBD).
+- [ ] Confirm the collection schedule data source and update process (owner: TBD, due date: TBD).
+- [ ] Review notification requirements and privacy requirements (owner: TBD, due date: TBD).
+
+---
+
+## Risks & Constraints
+
+PASTE RISKS DOCUMENT CONTENT HERE
+
+---
+
+[Back to Home](Home)
