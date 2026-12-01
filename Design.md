@@ -1,12 +1,21 @@
 # BinDay Design Document
 
-This page contains the reviewed design documentation for BinDay.
+This page brings together the reviewed design documentation for BinDay. The source files are maintained in the [repository](https://github.com/DIGT1161-CodeLions/Code-Lions/tree/main/docs/design).
+
+## Contents
+
+| Section | Focus |
+| --- | --- |
+| [1. User Stories & Acceptance](#user-stories--acceptance) | User needs and acceptance criteria |
+| [2. Architecture & Components](#architecture--components) | Technology, components and data flow |
+| [3. Data & Content](#data--content) | Data fields, relationships and privacy |
+| [4. Risks & Constraints](#risks--constraints) | Project limitations and risks |
+
+---
 
 ## User Stories & Acceptance
 
-# User Stories & Acceptance Criteria
-
-## Context
+### Context
 
 BinDay is a mobile-friendly web application
 designed to help residents keep track of their garbage, recycling,
@@ -15,8 +24,6 @@ residents who have difficulty remembering collection dates or which
 bins to put out. This section outlines the main user stories and
 the acceptance criteria that will be used to determine whether
 each feature works as intended.
-
-## Content
 
 ### Epic
 
@@ -104,7 +111,7 @@ collection day so that I do not forget to put my bins out.
 - Users must not be required to provide their home address
   to create a collection schedule.
 
-## Decisions
+### Decisions
 
 - The MVP will focus on manually entered collection
   schedules rather than automatic address-based lookup.
@@ -115,26 +122,25 @@ collection day so that I do not forget to put my bins out.
 - Automatic municipal schedule retrieval and SMS
   notifications will be considered for future versions.
 
-## Next Steps
+### Next Steps
 
 - [ ] Review and finalize user stories
 - [ ] Create wireframes based on the user stories
 - [ ] Convert user stories into development tasks
 - [ ] Create test cases based on the acceptance criteria
 
+
+[Back to contents](#contents)
+
 ---
 
 ## Architecture & Components
 
-# Architecture & Components
-
-## Context
+### Context
 
 BinDay is a mobile-friendly web application designed to help residents manage their garbage, recycling, and organic waste collection schedules. The architecture prioritizes simplicity, accessibility, and maintainability while minimizing external dependencies for the MVP.
 
 The application allows users to manually configure collection schedules, view upcoming pickups, and export collection reminders to their existing calendar application.
-
-## Content
 
 ### Technology Stack
 
@@ -213,7 +219,7 @@ The following features may be considered in future iterations beyond the initial
 - Usage analytics and interaction logging.
 - Progressive Web App support for a more native-like experience.
 
-## Decisions
+### Decisions
 
 The following design decisions are proposed for the MVP:
 
@@ -228,7 +234,7 @@ The following design decisions are proposed for the MVP:
 
 **Date:** November 30, 2026
 
-## Next Steps
+### Next Steps
 
 - [ ] Confirm the technology stack and architecture with the team.
 - [ ] Define reusable interface components based on the existing prototypes.
@@ -240,16 +246,15 @@ The following design decisions are proposed for the MVP:
 
 **Owners and due dates:** To be confirmed during the next team planning session.
 
+
+[Back to contents](#contents)
+
 ---
 
 ## Data & Content
 
-# Data Content Document for BinDay
-
-## Context
+### Context
 This document outlines the data content requirements for BinDay, which aims to assist residents in tracking their garbage, recycling, and organic waste collection schedules effectively.
-
-## Content
 
 ### Data Specifications
 
@@ -302,19 +307,22 @@ This document outlines the data content requirements for BinDay, which aims to a
 - Personal user data will be securely stored and handled in compliance with applicable data protection regulations (e.g., GDPR).
 - Users will be given options to control their data, including account deletion and data export.
 
-## Decisions (if any)
+### Decisions (if any)
 - No decisions recorded yet.
 
-## Next Steps
+### Next Steps
 - [ ] Review and confirm the data fields and relationships (owner: TBD, due date: TBD).
 - [ ] Confirm the collection schedule data source and update process (owner: TBD, due date: TBD).
 - [ ] Review notification requirements and privacy requirements (owner: TBD, due date: TBD).
+
+
+[Back to contents](#contents)
 
 ---
 
 ## Risks & Constraints
 
-PASTE RISKS DOCUMENT CONTENT HERE
+*Pending publication from the merged Risks & Constraints document.*
 
 ---
 
