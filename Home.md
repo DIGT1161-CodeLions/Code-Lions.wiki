@@ -11,6 +11,10 @@ Open the [full design document](./Design) or jump to a section:
 - [Data & Content](./Design#data--content) — What BinDay records about collection schedules, resident preferences, and notifications, and how those records relate.
 - [Risks & Constraints](./Design#risks--constraints) — What could affect the project and which limits the team needs to design around.
 
+## Project Design Proposal
+
+- [BinDay – Detailed Design Proposal](Design-Proposal)
+
 ## Proposal
 
 The team will add the project proposal in Week 6.
