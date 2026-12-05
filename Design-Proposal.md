@@ -1,4 +1,4 @@
-# BinDay — Team Design Document
+# BinDay - Team Design Document
 
 **Course:** DIGT1161 A — Communication & Teamwork in Software Development  
 **Team:** Code Lions (Team 4)  
