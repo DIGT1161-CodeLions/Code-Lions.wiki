@@ -13,11 +13,7 @@ Open the [full design document](./Design) or jump to a section:
 
 ## Project Design Proposal
 
-- [BinDay – Detailed Design Proposal](Design-Proposal)
-
-## Proposal
-
-The team will add the project proposal in Week 6.
+- [Detailed Design Proposal](Design-Proposal)
 
 ## Repository
 
