@@ -6,10 +6,10 @@ BinDay helps residents check upcoming garbage, recycling, and organics pickups a
 
 Open the [full design document](./Design) or jump to a section:
 
-- [User Stories & Acceptance](./Design#user-stories--acceptance) — What residents need to do and how the team will verify that each feature meets those needs.
-- [Architecture & Components](./Design#architecture--components) — How BinDay’s components work together to show pickup schedules and support reminders.
-- [Data & Content](./Design#data--content) — What BinDay records about collection schedules, resident preferences, and notifications, and how those records relate.
-- [Risks & Constraints](./Design#risks--constraints) — What could affect the project and which limits the team needs to design around.
+- [User Stories & Acceptance](./Design#user-stories--acceptance) : What residents need to do and how the team will verify that each feature meets those needs.
+- [Architecture & Components](./Design#architecture--components) : How BinDay’s components work together to show pickup schedules and support reminders.
+- [Data & Content](./Design#data--content) : What BinDay records about collection schedules, resident preferences, and notifications, and how those records relate.
+- [Risks & Constraints](./Design#risks--constraints) : What could affect the project and which limits the team needs to design around.
 
 ## Project Design Proposal
 
